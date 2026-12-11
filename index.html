@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --nyrr-navy: #002349;
@@ -30,11 +31,9 @@
       background-color: var(--pl-white);
       line-height: 1.5;
     }
-    h1, h2, h3, h4, .brand-font {
-      font-family: 'Montserrat', sans-serif;
-    }
+    h1, h2, h3, h4, .brand-font { font-family: 'Montserrat', sans-serif; }
 
-    /* TOP BAR & NAVBAR (NYRR STYLE + PL BLACK/WHITE) */
+    /* TOP BAR */
     .top-utility {
       background: var(--pl-black);
       color: var(--pl-white);
@@ -47,7 +46,7 @@
       gap: 8px;
     }
     .top-utility span { opacity: 0.85; }
-    .role-switcher {
+    .auth-controls {
       display: flex;
       gap: 8px;
       align-items: center;
@@ -64,7 +63,7 @@
       font-weight: 600;
       transition: 0.2s;
     }
-    .role-btn.active {
+    .role-btn.active, .role-btn:hover {
       background: var(--nyrr-orange);
       border-color: var(--nyrr-orange);
     }
@@ -152,7 +151,7 @@
       font-size: 0.78rem;
     }
 
-    /* HERO SECTION (TCS NYC MARATHON / NYRR BOLD LAYOUT) */
+    /* HERO SECTION */
     .hero {
       background: linear-gradient(105deg, rgba(0,23,51,0.95) 0%, rgba(0,35,73,0.88) 60%, rgba(0,85,184,0.82) 100%),
                   url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
@@ -160,10 +159,7 @@
       padding: 72px 5% 80px;
       border-bottom: 6px solid var(--nyrr-orange);
     }
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
     .hero-tag {
       display: inline-block;
       background: var(--nyrr-orange);
@@ -189,11 +185,7 @@
       color: #E2E8F0;
       margin-bottom: 30px;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn-primary {
       background: var(--nyrr-orange);
       color: #fff;
@@ -209,6 +201,7 @@
       transition: 0.2s;
     }
     .btn-primary:hover { background: var(--nyrr-orange-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline-white {
       background: transparent;
       color: #fff;
@@ -223,12 +216,8 @@
     }
     .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
 
-    /* MAIN CONTAINER & SECTIONS */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 54px 5%;
-    }
+    /* MAIN CONTAINER */
+    .container { max-width: 1180px; margin: 0 auto; padding: 54px 5%; }
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -245,12 +234,9 @@
       color: var(--nyrr-navy);
       text-transform: uppercase;
     }
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
 
-    /* EVENT CARDS GRID */
+    /* EVENT CARDS */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -298,12 +284,7 @@
       padding: 5px 10px;
       border-radius: 3px;
     }
-    .event-body {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+    .event-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
     .event-meta {
       font-size: 0.82rem;
       color: var(--nyrr-blue);
@@ -311,24 +292,9 @@
       margin-bottom: 6px;
       text-transform: uppercase;
     }
-    .event-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--nyrr-navy);
-      margin-bottom: 10px;
-    }
-    .event-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      flex: 1;
-    }
-    .distances-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
+    .event-title { font-size: 1.25rem; font-weight: 800; color: var(--nyrr-navy); margin-bottom: 10px; }
+    .event-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+    .distances-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
     .dist-chip {
       background: var(--bg-light);
       border: 1px solid var(--border-color);
@@ -338,11 +304,7 @@
       padding: 4px 9px;
       border-radius: 4px;
     }
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .btn-share {
       background: var(--bg-light);
       border: 1px solid var(--border-color);
@@ -353,9 +315,8 @@
       font-size: 0.8rem;
       cursor: pointer;
     }
-    .btn-share:hover { background: #E2E8F0; }
 
-    /* MODAL & CHECKOUT (NJUKO + BUEN PLAN FLOW) */
+    /* MODALS */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -383,13 +344,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .modal-close {
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
+    .modal-close { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
     .modal-content { padding: 24px; }
 
     .form-grid {
@@ -414,12 +369,7 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.92rem;
     }
-    .form-group input:focus, .form-group select:focus {
-      outline: none;
-      border-color: var(--nyrr-blue);
-    }
 
-    /* CHECKOUT SUMMARY BOX */
     .checkout-summary {
       background: var(--bg-light);
       border: 1.5px solid var(--border-color);
@@ -427,12 +377,7 @@
       padding: 18px;
       margin-top: 18px;
     }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
     .summary-total {
       display: flex;
       justify-content: space-between;
@@ -444,12 +389,7 @@
       font-size: 1.2rem;
       color: var(--nyrr-navy);
     }
-    .payment-methods {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
+    .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
     .pay-option {
       border: 2px solid var(--border-color);
       background: #fff;
@@ -461,12 +401,9 @@
       gap: 10px;
       font-weight: 700;
     }
-    .pay-option.selected {
-      border-color: var(--nyrr-orange);
-      background: #FFF7F2;
-    }
+    .pay-option.selected { border-color: var(--nyrr-orange); background: #FFF7F2; }
 
-    /* RESULTS & CERTIFICATE SECTION */
+    /* TABLES */
     .results-section {
       background: var(--bg-light);
       border-top: 1px solid var(--border-color);
@@ -478,12 +415,7 @@
       border-radius: 6px;
       border: 1px solid var(--border-color);
     }
-    table.results-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
+    table.results-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
     table.results-table th {
       background: var(--nyrr-navy);
       color: #fff;
@@ -492,10 +424,7 @@
       font-size: 0.8rem;
       text-transform: uppercase;
     }
-    table.results-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-color);
-    }
+    table.results-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); }
     .btn-cert {
       background: var(--pl-black);
       color: #fff;
@@ -508,7 +437,7 @@
     }
     .btn-cert:hover { background: var(--nyrr-orange); }
 
-    /* ADMIN & ORGANIZER PANELS */
+    /* PANELS */
     .panel-view { display: none; }
     .panel-view.active { display: block; }
     .admin-card {
@@ -527,104 +456,35 @@
       border-left: 4px solid var(--nyrr-orange);
       padding-left: 10px;
     }
-    .dist-builder-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr auto;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .btn-danger {
-      background: #DC2626;
-      color: #fff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .btn-secondary {
-      background: var(--nyrr-navy);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .stat-box {
-      background: var(--nyrr-navy);
-      color: #fff;
-      padding: 18px;
-      border-radius: 6px;
-      border-bottom: 4px solid var(--nyrr-orange);
-    }
-    .stat-box .num {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 900;
-    }
-    .stat-box .lbl {
-      font-size: 0.8rem;
-      opacity: 0.85;
-      text-transform: uppercase;
-    }
+    .dist-builder-row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; margin-bottom: 10px; }
+    .btn-danger { background: #DC2626; color: #fff; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; }
+    .btn-secondary { background: var(--nyrr-navy); color: #fff; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 0.85rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-box { background: var(--nyrr-navy); color: #fff; padding: 18px; border-radius: 6px; border-bottom: 4px solid var(--nyrr-orange); }
+    .stat-box .num { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900; }
+    .stat-box .lbl { font-size: 0.8rem; opacity: 0.85; text-transform: uppercase; }
 
-    /* FOOTER */
-    footer {
-      background: var(--pl-black);
-      color: #CBD5E1;
-      padding: 46px 5% 28px;
-      font-size: 0.88rem;
-    }
-    .footer-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 28px;
-      margin-bottom: 28px;
-    }
+    footer { background: var(--pl-black); color: #CBD5E1; padding: 46px 5% 28px; font-size: 0.88rem; }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-bottom: 28px; }
     footer h4 { color: #fff; margin-bottom: 12px; text-transform: uppercase; font-size: 0.95rem; }
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 0 auto;
-      border-top: 1px solid #1E293B;
-      padding-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
-    }
-
-    /* CERTIFICATE CANVAS HIDDEN */
+    .footer-bottom { max-width: 1180px; margin: 0 auto; border-top: 1px solid #1E293B; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
     #certModal .modal-box { max-width: 860px; }
     canvas#certCanvas { width: 100%; border: 2px solid var(--nyrr-navy); border-radius: 4px; }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DE CAMBIO DE VISTA (DEMO INTERACTIVA DE LOS 3 ROLES) -->
+  <!-- BARRA SUPERIOR CON ACCESO SEGURO PARA ADMIN Y ORGANIZADORES -->
   <div class="top-utility">
     <span>PL SPORTS ECUADOR • PLATAFORMA OFICIAL DE INSCRIPCIONES Y CRONOMETRAJE</span>
-    <div class="role-switcher">
-      <span>Vista previa:</span>
-      <button class="role-btn active" onclick="switchView('public', this)">1. Portal Atletas</button>
-      <button class="role-btn" onclick="switchView('organizer', this)">2. Panel Cliente (Organizador)</button>
-      <button class="role-btn" onclick="switchView('admin', this)">3. Super Admin (Pedro)</button>
+    <div class="auth-controls" id="authBar">
+      <button class="role-btn" onclick="openLoginModal()">Acceso Organizadores / Admin</button>
     </div>
   </div>
 
   <!-- HEADER PRINCIPAL -->
   <header class="main-nav">
-    <a class="logo-box" onclick="switchView('public', document.querySelector('.role-btn'))">
+    <a class="logo-box" onclick="showSection('public')">
       <div class="logo-badge">PL</div>
       <div>
         <span class="logo-text">PL SPORTS</span>
@@ -632,9 +492,9 @@
       </div>
     </a>
     <nav class="nav-links">
-      <a href="#eventos" onclick="switchView('public')">Eventos</a>
-      <a href="#resultados" onclick="switchView('public')">Resultados</a>
-      <a href="#nosotros" onclick="switchView('public')">Quiénes Somos</a>
+      <a href="#eventos" onclick="showSection('public')">Eventos</a>
+      <a href="#resultados" onclick="showSection('public')">Resultados</a>
+      <a href="#nosotros" onclick="showSection('public')">Quiénes Somos</a>
       <button class="cart-pill" onclick="openCartModal()">
         Inscripciones <span class="cart-count" id="cartBadge">0</span>
       </button>
@@ -657,7 +517,6 @@
       </div>
     </section>
 
-    <!-- PRÓXIMOS EVENTOS -->
     <section class="container" id="eventos">
       <div class="section-header">
         <div>
@@ -665,10 +524,11 @@
           <p>Selecciona tu carrera, comparte el enlace de inscripción o registra a tu equipo en segundos.</p>
         </div>
       </div>
-      <div class="events-grid" id="publicEventsGrid"></div>
+      <div class="events-grid" id="publicEventsGrid">
+        <p style="color:var(--text-muted);">Cargando eventos oficiales desde la base de datos...</p>
+      </div>
     </section>
 
-    <!-- RESULTADOS Y CERTIFICADOS AUTOMÁTICOS -->
     <section class="results-section" id="resultados">
       <div class="container">
         <div class="section-header">
@@ -699,7 +559,6 @@
       </div>
     </section>
 
-    <!-- QUIÉNES SOMOS & SERVICIOS B2B -->
     <section class="container" id="nosotros">
       <div class="section-header">
         <div>
@@ -731,27 +590,31 @@
     <div class="section-header">
       <div>
         <h2>Panel del Organizador (Vista Cliente)</h2>
-        <p>Acceso restringido exclusivamente a los datos de tu evento contratado.</p>
+        <p>Acceso restringido exclusivamente a los eventos asignados a tu cuenta.</p>
       </div>
       <div class="form-group" style="min-width: 260px; margin:0;">
-        <label>Evento asignado a este usuario:</label>
-        <select id="organizerEventSelect" onchange="renderOrganizerDashboard()"></select>
+        <label>Evento asignado:</label>
+        <select id="organizerEventSelect" onchange="loadRegistrationsForPanel()"></select>
       </div>
     </div>
 
     <div class="stats-row" id="organizerStats"></div>
 
     <div class="admin-card">
-      <h3>Listado de Inscritos Confirmados (Solo tu evento)</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0;">Listado de Inscritos (Base de Datos en Vivo)</h3>
+        <button class="btn-secondary" onclick="exportRegistrationsCSV()">Descargar Excel / CSV</button>
+      </div>
       <div class="results-table-wrap">
         <table class="results-table">
           <thead>
             <tr>
-              <th>ID</th>
+              <th>Código</th>
               <th>Atleta</th>
               <th>Cédula</th>
               <th>Distancia</th>
               <th>Talla</th>
+              <th>Total</th>
               <th>Estado Pago</th>
             </tr>
           </thead>
@@ -768,20 +631,19 @@
     <div class="section-header">
       <div>
         <h2>Panel Super Admin • Control Total PL Sports</h2>
-        <p>Crea eventos sin tocar código, ajusta la comisión de plataforma por evento y envía correos masivos.</p>
+        <p>Publica eventos directamente en Supabase, asigna correos de clientes organizadores y gestiona inscritos.</p>
       </div>
     </div>
 
-    <!-- CREAR NUEVO EVENTO CON COMISIÓN DESPLEGABLE Y DISTANCIAS LIBRES -->
     <div class="admin-card">
-      <h3>1. Crear / Publicar Nuevo Evento Deportivo</h3>
+      <h3>1. Publicar Nuevo Evento en la Base de Datos</h3>
       <div class="form-grid">
         <div class="form-group">
-          <label>Nombre del Evento</label>
-          <input type="text" id="admTitle" placeholder="Ej: Media Maratón de Manta 2027">
+          <label>Nombre del Evento *</label>
+          <input type="text" id="admTitle" placeholder="Ej: CAEM 10K Manta 2027">
         </div>
         <div class="form-group">
-          <label>Tipo de Evento</label>
+          <label>Tipo de Evento *</label>
           <select id="admType">
             <option value="Running / Atletismo">Running / Atletismo</option>
             <option value="Triatlón">Triatlón</option>
@@ -791,29 +653,32 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Fecha del Evento</label>
-          <input type="date" id="admDate" value="2027-03-14">
+          <label>Fecha del Evento *</label>
+          <input type="date" id="admDate" value="2027-05-16">
         </div>
         <div class="form-group">
-          <label>Ciudad / Lugar de Partida</label>
+          <label>Ciudad / Lugar de Partida *</label>
           <input type="text" id="admLocation" placeholder="Ej: Malecón Escénico, Manta">
         </div>
-        <!-- MENÚ DESPLEGABLE DE COMISIÓN DE PLATAFORMA SOLICITADO -->
         <div class="form-group">
           <label>Comisión Plataforma PL Sports (%)</label>
           <select id="admFee">
-            <option value="0">0% (Sin recargo al atleta)</option>
+            <option value="0">0% (Sin recargo)</option>
             <option value="5">5% (Tarifa preferencial)</option>
             <option value="7">7% (Convenio institucional)</option>
             <option value="8">8% (Estándar)</option>
-            <option value="9" selected>9% (Estándar Njuko / Ticketing)</option>
+            <option value="9" selected>9% (Estándar Ticketing)</option>
             <option value="10">10% (Full Service)</option>
             <option value="12">12% (Evento especial)</option>
           </select>
         </div>
         <div class="form-group">
+          <label>Correo del Cliente Organizador (Opcional)</label>
+          <input type="email" id="admOrgEmail" placeholder="cliente@colegio.edu.ec (para darle acceso solo a este evento)">
+        </div>
+        <div class="form-group">
           <label>URL Imagen / Flyer</label>
-          <input type="text" id="admImage" value="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1000&q=80">
+          <input type="text" id="admImage" value="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=80">
         </div>
       </div>
 
@@ -822,52 +687,81 @@
         <textarea id="admDesc" rows="2" placeholder="Incluye camiseta oficial dry-fit, medalla finisher, hidratación y chip de cronometraje..."></textarea>
       </div>
 
-      <!-- DISTANCIAS TIPEABLES LIBREMENTE -->
       <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--nyrr-navy); margin-bottom:8px; text-transform:uppercase;">
         Distancias y Precios Base (Tipea libremente cada distancia, ej: 3K, 10K, 12K, Sprint)
       </label>
       <div id="distancesBuilder">
         <div class="dist-builder-row">
           <input type="text" class="dist-name" placeholder="Distancia (ej: 5K Recreativa)" value="5K Recreativa">
-          <input type="number" class="dist-price" placeholder="Precio USD (ej: 20)" value="20">
+          <input type="number" step="0.01" class="dist-price" placeholder="Precio USD" value="20">
           <button type="button" class="btn-danger" onclick="removeDistRow(this)">X</button>
         </div>
         <div class="dist-builder-row">
-          <input type="text" class="dist-name" placeholder="Distancia (ej: 12K Competitiva)" value="12K Competitiva">
-          <input type="number" class="dist-price" placeholder="Precio USD (ej: 28)" value="28">
+          <input type="text" class="dist-name" placeholder="Distancia (ej: 10K Competitiva)" value="10K Competitiva">
+          <input type="number" step="0.01" class="dist-price" placeholder="Precio USD" value="25">
           <button type="button" class="btn-danger" onclick="removeDistRow(this)">X</button>
         </div>
       </div>
       <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
         <button type="button" class="btn-secondary" onclick="addDistRow()">+ Agregar otra distancia</button>
-        <button type="button" class="btn-primary" onclick="createNewEvent()">Publicar Evento en la Web</button>
+        <button type="button" class="btn-primary" id="btnSaveEvent" onclick="createNewEvent()">Guardar y Publicar Evento</button>
       </div>
     </div>
 
-    <!-- ENVÍO DE CORREOS MASIVOS PRE-CARRERA -->
     <div class="admin-card">
-      <h3>2. Correo Masivo Pre-Carrera (Entrega de Kits / Recordatorio)</h3>
+      <h3>2. Ver Inscritos por Evento (Todos los Eventos)</h3>
       <div class="form-grid">
         <div class="form-group">
           <label>Seleccionar Evento</label>
-          <select id="bulkEventSelect"></select>
+          <select id="adminEventSelect" onchange="loadAdminRegistrations()"></select>
         </div>
-        <div class="form-group">
-          <label>Asunto del Correo</label>
-          <input type="text" id="bulkSubject" value="Entrega de Kits e Información Oficial de Carrera">
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn-secondary" onclick="exportAdminCSV()">Exportar Excel/CSV para Cronometraje</button>
         </div>
       </div>
-      <div class="form-group" style="margin-bottom:12px;">
-        <label>Mensaje para todos los inscritos PAGADOS</label>
-        <textarea id="bulkMessage" rows="3">Hola atleta, te recordamos que la entrega de kits se realizará este sábado de 10:00 a 18:00 en Manta. Presenta tu cédula y tu código QR de inscripción.</textarea>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Atleta</th>
+              <th>Cédula</th>
+              <th>Distancia</th>
+              <th>Talla</th>
+              <th>Correo / Tel</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="adminRegTableBody"></tbody>
+        </table>
       </div>
-      <button class="btn-primary" onclick="sendBulkEmailDemo()">Enviar Correo Masivo a Todos los Inscritos</button>
     </div>
   </section>
 
-  <!-- =========================================================
-       MODAL DE INSCRIPCIÓN Y CARRITO MULTIDEPORISTA
-       ========================================================= -->
+  <!-- MODAL LOGIN (ADMIN Y ORGANIZADORES) -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>Acceso Restringido • PL Sports</h3>
+        <button class="modal-close" onclick="document.getElementById('loginModal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-content">
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Correo Electrónico</label>
+            <input type="email" id="loginEmail" required placeholder="tu-correo@plsports.ec">
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label>Contraseña</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Iniciar Sesión</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE INSCRIPCIÓN Y CARRITO -->
   <div class="modal-backdrop" id="regModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -914,7 +808,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Correo Electrónico (Para comprobante QR) *</label>
+              <label>Correo Electrónico *</label>
               <input type="email" id="regEmail" required placeholder="atleta@correo.com">
             </div>
             <div class="form-group">
@@ -941,13 +835,12 @@
           <button type="submit" class="btn-secondary" style="width:100%;">+ Añadir Participante al Carrito</button>
         </form>
 
-        <!-- CARRITO Y PAGO (ESTILO NJUKO + BUEN PLAN) -->
         <div class="checkout-summary" id="cartSection" style="display:none;">
           <h4 style="color:var(--nyrr-navy); margin-bottom:10px; text-transform:uppercase;">Resumen de Inscripciones</h4>
           <div id="cartItemsList" style="margin-bottom:12px;"></div>
 
           <div style="display:flex; gap:8px; margin-bottom:12px;">
-            <input type="text" id="couponInput" placeholder="Código de descuento (Prueba: PL10)" style="flex:1; padding:8px; border:1px solid var(--border-color); border-radius:4px;">
+            <input type="text" id="couponInput" placeholder="Código de descuento (Ej: PL10)" style="flex:1; padding:8px; border:1px solid var(--border-color); border-radius:4px;">
             <button type="button" class="btn-secondary" onclick="applyCoupon()">Aplicar</button>
           </div>
 
@@ -978,8 +871,8 @@
             </div>
           </div>
 
-          <button type="button" class="btn-primary" style="width:100%; margin-top:16px;" onclick="processCheckout()">
-            Proceder al Pago Seguro
+          <button type="button" class="btn-primary" id="btnCheckout" style="width:100%; margin-top:16px;" onclick="processCheckout()">
+            Registrar e Ir a Pagar
           </button>
         </div>
       </div>
@@ -1002,7 +895,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-grid">
       <div>
@@ -1025,100 +917,122 @@
   </footer>
 
   <script>
-    // BASE DE DATOS INICIAL EN MEMORIA (LISTA PARA CONECTAR A SUPABASE)
-    let eventsData = [
-      {
-        id: 'caem-10k-2027',
-        title: 'CAEM 10K Manta 2027',
-        type: 'Running / Atletismo',
-        date: '2027-05-16',
-        location: 'Terminal Portuario / Malecón Escénico, Manta',
-        feePct: 9,
-        image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=80',
-        desc: 'La carrera atlética empresarial y competitiva más importante de Manta. Incluye camiseta oficial, medalla finisher, chip electrónico e hidratación en ruta.',
-        distances: [
-          { name: '5K Recreativa', price: 20.00 },
-          { name: '10K Competitiva', price: 25.00 }
-        ]
-      },
-      {
-        id: 'bondy-social-run',
-        title: 'Bondy Social Run • Edición Costa',
-        type: 'Running / Atletismo',
-        date: '2027-02-20',
-        location: 'Marina Beach Club, Manta',
-        feePct: 8,
-        image: 'https://images.unsplash.com/photo-1530143311094-34d807799e8f?auto=format&fit=crop&w=1000&q=80',
-        desc: 'Corre, conecta y celebra frente al mar. Ruta rápida costera de 5K y 8K con música en vivo, recuperación post-carrera y comunidad.',
-        distances: [
-          { name: '5K Social Run', price: 18.00 },
-          { name: '8K Ritmo Libre', price: 22.00 }
-        ]
-      },
-      {
-        id: '4ce-challenge-2027',
-        title: '4CE Endurance Challenge',
-        type: 'Triatlón',
-        date: '2027-07-11',
-        location: 'Playa El Murciélago, Manta',
-        feePct: 9,
-        image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80',
-        desc: 'Desafío de resistencia en aguas abiertas, ciclismo de ruta y carrera pedestre con estándares de cronometraje profesional.',
-        distances: [
-          { name: 'Sprint Individual', price: 55.00 },
-          { name: 'Postas / Relevos', price: 75.00 }
-        ]
-      }
-    ];
+    // =========================================================
+    // CONFIGURACIÓN DE SUPABASE (REEMPLAZA ESTOS 3 DATOS)
+    // =========================================================
+    const SUPABASE_URL = 'https://whhovqkvicunuujflrnz.supabase.co/rest/v1/';
+    const SUPABASE_KEY = 'sb_publishable_7cvedXKMBkam-tgyz4Wppw_blIXZeLo';
+    const SUPER_ADMIN_EMAIL = 'pedrolucaspachay@gmail.com';
 
-    let registrations = [
-      { id: 'PL-1001', eventId: 'caem-10k-2027', name: 'Carlos Mendoza', idNumber: '1309876543', distance: '10K Competitiva', shirt: 'M', status: 'PAGADO' },
-      { id: 'PL-1002', eventId: 'caem-10k-2027', name: 'María Fernanda Vera', idNumber: '1312345678', distance: '5K Recreativa', shirt: 'S', status: 'PAGADO' }
-    ];
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const resultsData = [
-      { pos: 1, name: 'Pedro Lucas Pachay', idNumber: '1310000001', event: 'CAEM 10K Manta', distance: '10K', category: '30-39 M', time: '00:42:18' },
-      { pos: 2, name: 'Andrés Zambrano', idNumber: '1310000002', event: 'CAEM 10K Manta', distance: '10K', category: '30-39 M', time: '00:43:05' },
-      { pos: 3, name: 'Valeria Cedeño', idNumber: '1310000003', event: 'CAEM 10K Manta', distance: '10K', category: '20-29 F', time: '00:46:50' }
-    ];
-
+    let eventsData = [];
+    let currentUser = null;
     let activeEvent = null;
     let cart = [];
     let discountPct = 0;
     let selectedPayment = 'PayPhone';
+    let loadedPanelRegs = [];
 
-    // CAMBIO ENTRE LAS 3 VISTAS (PÚBLICO, ORGANIZADOR, SUPER ADMIN)
-    function switchView(viewName, btn) {
-      document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + viewName).classList.add('active');
-      if (btn) {
-        document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    const sampleResults = [
+      { posicion_general: 1, nombres: 'Pedro Lucas Pachay', cedula: '1310000001', evento_id: 'CAEM 10K Manta', distancia: '10K', categoria: '30-39 M', tiempo_oficial: '00:42:18' }
+    ];
+
+    // 1. VERIFICAR SESIÓN ACTIVA AL CARGAR
+    async function initApp() {
+      const { data: { session } } = await db.auth.getSession();
+      currentUser = session ? session.user : null;
+      updateAuthUI();
+      await loadEventsFromDB();
+      await loadResultsFromDB();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('evento')) {
+        openRegModal(urlParams.get('evento'));
       }
-      if (viewName === 'organizer') renderOrganizerDashboard();
     }
 
-    // RENDERIZAR EVENTOS EN EL PORTAL PÚBLICO Y SELECTORES
-    function renderAllEvents() {
-      const grid = document.getElementById('publicEventsGrid');
-      const orgSelect = document.getElementById('organizerEventSelect');
-      const bulkSelect = document.getElementById('bulkEventSelect');
-      grid.innerHTML = '';
-      orgSelect.innerHTML = '';
-      bulkSelect.innerHTML = '';
+    function updateAuthUI() {
+      const bar = document.getElementById('authBar');
+      if (!currentUser) {
+        bar.innerHTML = `<button class="role-btn" onclick="openLoginModal()">Acceso Organizadores / Admin</button>`;
+        return;
+      }
+      const isAdmin = currentUser.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
+      bar.innerHTML = `
+        <span>Hola, ${currentUser.email}</span>
+        <button class="role-btn" onclick="showSection('public')">Portal Público</button>
+        ${isAdmin
+          ? `<button class="role-btn active" onclick="showSection('admin')">Panel Super Admin</button>`
+          : `<button class="role-btn active" onclick="showSection('organizer')">Mi Evento (Organizador)</button>`
+        }
+        <button class="role-btn" onclick="handleLogout()">Salir</button>
+      `;
+    }
 
+    function showSection(name) {
+      document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      if (name === 'organizer') loadOrganizerEvents();
+      if (name === 'admin') loadAdminRegistrations();
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.add('open');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return alert('Error de acceso: ' + error.message);
+      currentUser = data.user;
+      document.getElementById('loginModal').classList.remove('open');
+      updateAuthUI();
+      const isAdmin = currentUser.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
+      showSection(isAdmin ? 'admin' : 'organizer');
+    }
+
+    async function handleLogout() {
+      await db.auth.signOut();
+      currentUser = null;
+      updateAuthUI();
+      showSection('public');
+    }
+
+    // 2. CARGAR EVENTOS DESDE SUPABASE
+    async function loadEventsFromDB() {
+      const { data, error } = await db.from('eventos').select('*').eq('activo', true).order('fecha', { ascending: true });
+      if (error) {
+        console.error(error);
+        document.getElementById('publicEventsGrid').innerHTML = `<p>Verifica tu SUPABASE_URL y PUBLISHABLE_KEY en el código.</p>`;
+        return;
+      }
+      eventsData = data || [];
+      const grid = document.getElementById('publicEventsGrid');
+      const adminSel = document.getElementById('adminEventSelect');
+      adminSel.innerHTML = '';
+
+      if (eventsData.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">Aún no hay eventos publicados. Inicia sesión como Super Admin para publicar tu primera carrera.</p>`;
+        return;
+      }
+
+      grid.innerHTML = '';
       eventsData.forEach(ev => {
-        const distHtml = ev.distances.map(d => `<span class="dist-chip">${d.name} • $${d.price.toFixed(2)}</span>`).join('');
+        const dists = Array.isArray(ev.distancias) ? ev.distancias : [];
+        const distHtml = dists.map(d => `<span class="dist-chip">${d.name} • $${Number(d.price).toFixed(2)}</span>`).join('');
         grid.innerHTML += `
           <article class="event-card">
-            <div class="event-banner" style="background-image:url('${ev.image}')">
-              <span class="event-type-badge">${ev.type}</span>
-              <span class="event-date-box">${ev.date}</span>
+            <div class="event-banner" style="background-image:url('${ev.imagen_url || ''}')">
+              <span class="event-type-badge">${ev.tipo}</span>
+              <span class="event-date-box">${ev.fecha}</span>
             </div>
             <div class="event-body">
-              <div class="event-meta">📍 ${ev.location}</div>
-              <h3 class="event-title">${ev.title}</h3>
-              <p class="event-desc">${ev.desc}</p>
+              <div class="event-meta">📍 ${ev.lugar}</div>
+              <h3 class="event-title">${ev.titulo}</h3>
+              <p class="event-desc">${ev.descripcion || ''}</p>
               <div class="distances-tags">${distHtml}</div>
               <div class="card-actions">
                 <button class="btn-primary" onclick="openRegModal('${ev.id}')">Inscribirme</button>
@@ -1127,73 +1041,119 @@
             </div>
           </article>
         `;
-        orgSelect.innerHTML += `<option value="${ev.id}">${ev.title}</option>`;
-        bulkSelect.innerHTML += `<option value="${ev.id}">${ev.title}</option>`;
+        adminSel.innerHTML += `<option value="${ev.id}">${ev.titulo}</option>`;
       });
     }
 
     function copyEventLink(eventId) {
       const shareUrl = `${window.location.origin}${window.location.pathname}?evento=${eventId}`;
       navigator.clipboard?.writeText(shareUrl);
-      alert(`Enlace directo de inscripción copiado:\n${shareUrl}\n\nListo para compartir en WhatsApp e Instagram.`);
+      alert(`Enlace directo de inscripción copiado:\n${shareUrl}`);
     }
 
-    // MODAL DE INSCRIPCIÓN Y CARRITO
+    // 3. SUPER ADMIN: PUBLICAR EVENTO EN SUPABASE
+    function addDistRow() {
+      const wrap = document.getElementById('distancesBuilder');
+      const div = document.createElement('div');
+      div.className = 'dist-builder-row';
+      div.innerHTML = `
+        <input type="text" class="dist-name" placeholder="Distancia (ej: 12K, 21K, Sprint)">
+        <input type="number" step="0.01" class="dist-price" placeholder="Precio USD">
+        <button type="button" class="btn-danger" onclick="removeDistRow(this)">X</button>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function removeDistRow(btn) { btn.parentElement.remove(); }
+
+    async function createNewEvent() {
+      const titulo = document.getElementById('admTitle').value.trim();
+      if (!titulo) return alert('Ingresa el nombre del evento.');
+      const distNames = document.querySelectorAll('.dist-name');
+      const distPrices = document.querySelectorAll('.dist-price');
+      const distancias = [];
+      distNames.forEach((inp, i) => {
+        if (inp.value.trim()) {
+          distancias.push({ name: inp.value.trim(), price: parseFloat(distPrices[i].value) || 0 });
+        }
+      });
+
+      const id = titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, '-') + '-' + Math.floor(100 + Math.random() * 900);
+      const btn = document.getElementById('btnSaveEvent');
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+
+      const { error } = await db.from('eventos').insert([{
+        id,
+        titulo,
+        tipo: document.getElementById('admType').value,
+        fecha: document.getElementById('admDate').value,
+        lugar: document.getElementById('admLocation').value || 'Manta, Ecuador',
+        comision_pct: parseFloat(document.getElementById('admFee').value),
+        organizador_email: document.getElementById('admOrgEmail').value.trim() || null,
+        imagen_url: document.getElementById('admImage').value,
+        descripcion: document.getElementById('admDesc').value,
+        distancias
+      }]);
+
+      btn.disabled = false;
+      btn.textContent = 'Guardar y Publicar Evento';
+
+      if (error) return alert('Error al guardar evento: ' + error.message);
+      alert(`¡Evento "${titulo}" guardado en la base de datos y publicado en vivo!`);
+      await loadEventsFromDB();
+      showSection('public');
+    }
+
+    // 4. INSCRIPCIONES EN VIVO HACIA SUPABASE
     function openRegModal(eventId) {
       activeEvent = eventsData.find(e => e.id === eventId);
       if (!activeEvent) return;
-      document.getElementById('modalEventTitle').textContent = activeEvent.title;
-      document.getElementById('modalEventMeta').textContent = `${activeEvent.date} • ${activeEvent.location}`;
+      document.getElementById('modalEventTitle').textContent = activeEvent.titulo;
+      document.getElementById('modalEventMeta').textContent = `${activeEvent.fecha} • ${activeEvent.lugar}`;
       const distSelect = document.getElementById('regDistance');
-      distSelect.innerHTML = activeEvent.distances.map((d, idx) =>
-        `<option value="${idx}">${d.name} — $${d.price.toFixed(2)} USD</option>`
+      distSelect.innerHTML = activeEvent.distancias.map((d, idx) =>
+        `<option value="${idx}">${d.name} — $${Number(d.price).toFixed(2)} USD</option>`
       ).join('');
       document.getElementById('regModal').classList.add('open');
       updateCartUI();
     }
 
     function openCartModal() {
-      if (!activeEvent) activeEvent = eventsData[0];
-      openRegModal(activeEvent.id);
+      if (!activeEvent && eventsData.length > 0) activeEvent = eventsData[0];
+      if (activeEvent) openRegModal(activeEvent.id);
     }
 
-    function closeRegModal() {
-      document.getElementById('regModal').classList.remove('open');
-    }
+    function closeRegModal() { document.getElementById('regModal').classList.remove('open'); }
 
     function addAthleteToCart(e) {
       e.preventDefault();
       const distIdx = document.getElementById('regDistance').value;
-      const distObj = activeEvent.distances[distIdx];
+      const distObj = activeEvent.distancias[distIdx];
       cart.push({
-        eventId: activeEvent.id,
-        eventTitle: activeEvent.title,
-        feePct: activeEvent.feePct,
-        distance: distObj.name,
-        price: distObj.price,
-        name: document.getElementById('regName').value,
-        idNumber: document.getElementById('regIdNumber').value,
-        shirt: document.getElementById('regShirt').value,
-        email: document.getElementById('regEmail').value
+        evento_id: activeEvent.id,
+        distancia: distObj.name,
+        precio_base: Number(distObj.price),
+        nombres: document.getElementById('regName').value.trim(),
+        cedula: document.getElementById('regIdNumber').value.trim(),
+        fecha_nacimiento: document.getElementById('regDob').value,
+        sexo: document.getElementById('regGender').value,
+        talla_camiseta: document.getElementById('regShirt').value,
+        correo: document.getElementById('regEmail').value.trim(),
+        telefono: document.getElementById('regPhone').value.trim(),
+        club: document.getElementById('regClub').value.trim() || 'Independiente',
+        contacto_emergencia: document.getElementById('regEmergency').value.trim()
       });
       document.getElementById('athleteForm').reset();
       updateCartUI();
     }
 
-    function removeCartItem(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    }
+    function removeCartItem(index) { cart.splice(index, 1); updateCartUI(); }
 
     function applyCoupon() {
       const code = document.getElementById('couponInput').value.trim().toUpperCase();
-      if (code === 'PL10') {
-        discountPct = 10;
-        alert('Código PL10 aplicado: 10% de descuento en el valor de inscripción.');
-      } else {
-        discountPct = 0;
-        alert('Código no válido. Prueba con PL10.');
-      }
+      discountPct = (code === 'PL10') ? 10 : 0;
+      alert(discountPct > 0 ? 'Código PL10 aplicado (10% descuento).' : 'Código no válido.');
       updateCartUI();
     }
 
@@ -1206,76 +1166,159 @@
     function updateCartUI() {
       document.getElementById('cartBadge').textContent = cart.length;
       const section = document.getElementById('cartSection');
-      if (cart.length === 0) {
-        section.style.display = 'none';
-        return;
-      }
+      if (cart.length === 0) { section.style.display = 'none'; return; }
       section.style.display = 'block';
-      const list = document.getElementById('cartItemsList');
-      list.innerHTML = cart.map((item, idx) => `
+      document.getElementById('cartItemsList').innerHTML = cart.map((item, idx) => `
         <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:8px 12px; border:1px solid var(--border-color); border-radius:4px; margin-bottom:6px; font-size:0.88rem;">
-          <div>
-            <strong>${item.name}</strong> (${item.distance} • Talla ${item.shirt})
-          </div>
-          <div>
-            <strong>$${item.price.toFixed(2)}</strong>
-            <button type="button" onclick="removeCartItem(${idx})" style="margin-left:8px; color:#DC2626; border:none; background:none; font-weight:800; cursor:pointer;">✕</button>
-          </div>
+          <div><strong>${item.nombres}</strong> (${item.distancia} • Talla ${item.talla_camiseta})</div>
+          <div><strong>$${item.precio_base.toFixed(2)}</strong>
+          <button type="button" onclick="removeCartItem(${idx})" style="margin-left:8px; color:#DC2626; border:none; background:none; font-weight:800; cursor:pointer;">✕</button></div>
         </div>
       `).join('');
 
-      const subtotal = cart.reduce((acc, i) => acc + i.price, 0);
+      const subtotal = cart.reduce((acc, i) => acc + i.precio_base, 0);
       const discountVal = subtotal * (discountPct / 100);
       const netSubtotal = subtotal - discountVal;
-      const feePct = activeEvent ? activeEvent.feePct : 9;
+      const feePct = activeEvent ? Number(activeEvent.comision_pct) : 9;
       const feeVal = netSubtotal * (feePct / 100);
       const total = netSubtotal + feeVal;
 
       document.getElementById('sumSubtotal').textContent = `$${subtotal.toFixed(2)}`;
-      if (discountVal > 0) {
-        document.getElementById('discountRow').style.display = 'flex';
-        document.getElementById('sumDiscount').textContent = `-$${discountVal.toFixed(2)}`;
-      } else {
-        document.getElementById('discountRow').style.display = 'none';
-      }
+      document.getElementById('discountRow').style.display = discountVal > 0 ? 'flex' : 'none';
+      document.getElementById('sumDiscount').textContent = `-$${discountVal.toFixed(2)}`;
       document.getElementById('sumFeePct').textContent = feePct;
       document.getElementById('sumFee').textContent = `$${feeVal.toFixed(2)}`;
       document.getElementById('sumTotal').textContent = `$${total.toFixed(2)}`;
     }
 
-    function processCheckout() {
-      cart.forEach(item => {
-        registrations.push({
-          id: 'PL-' + Math.floor(1000 + Math.random() * 9000),
-          eventId: item.eventId,
-          name: item.name,
-          idNumber: item.idNumber,
-          distance: item.distance,
-          shirt: item.shirt,
-          status: 'PENDIENTE -> VALIDAR ' + selectedPayment.toUpperCase()
-        });
+    async function processCheckout() {
+      const btn = document.getElementById('btnCheckout');
+      btn.disabled = true;
+      btn.textContent = 'Registrando en base de datos...';
+
+      const feePct = activeEvent ? Number(activeEvent.comision_pct) : 9;
+      const rows = cart.map(item => {
+        const net = item.precio_base * (1 - discountPct / 100);
+        const com = Number((net * (feePct / 100)).toFixed(2));
+        return {
+          codigo_inscripcion: 'PL-' + Math.floor(100000 + Math.random() * 900000),
+          evento_id: item.evento_id,
+          distancia: item.distancia,
+          precio_base: Number(net.toFixed(2)),
+          comision_cobrada: com,
+          total_pagado: Number((net + com).toFixed(2)),
+          nombres: item.nombres,
+          cedula: item.cedula,
+          fecha_nacimiento: item.fecha_nacimiento,
+          sexo: item.sexo,
+          talla_camiseta: item.talla_camiseta,
+          correo: item.correo,
+          telefono: item.telefono,
+          club: item.club,
+          contacto_emergencia: item.contacto_emergencia,
+          metodo_pago: selectedPayment,
+          estado_pago: 'PENDIENTE'
+        };
       });
-      alert(`Redirigiendo a pasarela segura ${selectedPayment}...\n\nNota técnica: En producción, la Netlify Function recibe el Webhook firmado de ${selectedPayment}, confirma el cobro y envía el correo automático de bienvenida con QR.`);
+
+      const { error } = await db.from('inscripciones').insert(rows);
+      btn.disabled = false;
+      btn.textContent = 'Registrar e Ir a Pagar';
+
+      if (error) return alert('Error al registrar inscripción: ' + error.message);
+
+      alert(`¡Inscripción guardada en Supabase con estado PENDIENTE!\n\nCódigos generados: ${rows.map(r => r.codigo_inscripcion).join(', ')}\n\nEn el siguiente módulo conectaremos la redirección real a ${selectedPayment} para que pase a PAGADO automáticamente.`);
       cart = [];
       discountPct = 0;
       updateCartUI();
       closeRegModal();
     }
 
-    // RESULTADOS Y GENERADOR DE CERTIFICADO AUTOMÁTICO
+    // 5. PANELES DE ADMIN Y CLIENTE ORGANIZADOR (LECTURA REAL RLS)
+    async function loadAdminRegistrations() {
+      const evId = document.getElementById('adminEventSelect').value;
+      if (!evId) return;
+      const { data } = await db.from('inscripciones').select('*').eq('evento_id', evId).order('created_at', { ascending: false });
+      loadedPanelRegs = data || [];
+      document.getElementById('adminRegTableBody').innerHTML = loadedPanelRegs.map(r => `
+        <tr>
+          <td><strong>${r.codigo_inscripcion}</strong></td>
+          <td>${r.nombres}</td>
+          <td>${r.cedula}</td>
+          <td>${r.distancia}</td>
+          <td>${r.talla_camiseta}</td>
+          <td>${r.correo}<br><small>${r.telefono}</small></td>
+          <td><strong>${r.estado_pago}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadOrganizerEvents() {
+      const myEvents = eventsData.filter(e => e.organizador_email && e.organizador_email.toLowerCase() === currentUser.email.toLowerCase());
+      const sel = document.getElementById('organizerEventSelect');
+      sel.innerHTML = myEvents.map(e => `<option value="${e.id}">${e.titulo}</option>`).join('');
+      if (myEvents.length > 0) loadRegistrationsForPanel();
+    }
+
+    async function loadRegistrationsForPanel() {
+      const evId = document.getElementById('organizerEventSelect').value;
+      const ev = eventsData.find(e => e.id === evId);
+      const { data } = await db.from('inscripciones').select('*').eq('evento_id', evId).order('created_at', { ascending: false });
+      loadedPanelRegs = data || [];
+      document.getElementById('organizerStats').innerHTML = `
+        <div class="stat-box"><div class="num">${loadedPanelRegs.length}</div><div class="lbl">Total Registrados</div></div>
+        <div class="stat-box"><div class="num">${loadedPanelRegs.filter(r => r.estado_pago === 'PAGADO').length}</div><div class="lbl">Pagados Confirmados</div></div>
+        <div class="stat-box"><div class="num">${ev ? ev.fecha : ''}</div><div class="lbl">Fecha del Evento</div></div>
+      `;
+      document.getElementById('organizerTableBody').innerHTML = loadedPanelRegs.map(r => `
+        <tr>
+          <td><strong>${r.codigo_inscripcion}</strong></td>
+          <td>${r.nombres}</td>
+          <td>${r.cedula}</td>
+          <td>${r.distancia}</td>
+          <td>${r.talla_camiseta}</td>
+          <td>$${Number(r.total_pagado).toFixed(2)}</td>
+          <td><strong>${r.estado_pago}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function exportAdminCSV() { downloadCSV(loadedPanelRegs, 'inscritos_plsports.csv'); }
+    function exportRegistrationsCSV() { downloadCSV(loadedPanelRegs, 'mi_evento_plsports.csv'); }
+
+    function downloadCSV(rows, filename) {
+      if (!rows.length) return alert('No hay registros para exportar.');
+      const headers = ['Codigo', 'Nombres', 'Cedula', 'FechaNacimiento', 'Sexo', 'Distancia', 'Talla', 'Club', 'Correo', 'Telefono', 'EstadoPago'];
+      const csv = [headers.join(',')].concat(rows.map(r =>
+        [r.codigo_inscripcion, `"${r.nombres}"`, r.cedula, r.fecha_nacimiento, r.sexo, `"${r.distancia}"`, r.talla_camiseta, `"${r.club}"`, r.correo, r.telefono, r.estado_pago].join(',')
+      )).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    // 6. RESULTADOS Y CERTIFICADOS
+    let allResults = [];
+    async function loadResultsFromDB() {
+      const { data } = await db.from('resultados').select('*').order('posicion_general', { ascending: true });
+      allResults = (data && data.length > 0) ? data : sampleResults;
+      renderResults();
+    }
+
     function renderResults() {
       const q = document.getElementById('resultSearch').value.toLowerCase();
-      const tbody = document.getElementById('resultsTableBody');
-      const filtered = resultsData.filter(r => r.name.toLowerCase().includes(q) || r.idNumber.includes(q));
-      tbody.innerHTML = filtered.map(r => `
+      const filtered = allResults.filter(r => r.nombres.toLowerCase().includes(q) || r.cedula.includes(q));
+      document.getElementById('resultsTableBody').innerHTML = filtered.map(r => `
         <tr>
-          <td><strong>#${r.pos}</strong></td>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.event}</td>
-          <td>${r.distance}</td>
-          <td>${r.category}</td>
-          <td><strong>${r.time}</strong></td>
-          <td><button class="btn-cert" onclick="generateCertificate('${r.name}', '${r.event}', '${r.distance}', '${r.time}', ${r.pos})">Descargar PDF/IMG</button></td>
+          <td><strong>#${r.posicion_general}</strong></td>
+          <td><strong>${r.nombres}</strong></td>
+          <td>${r.evento_id}</td>
+          <td>${r.distancia}</td>
+          <td>${r.categoria}</td>
+          <td><strong>${r.tiempo_oficial}</strong></td>
+          <td><button class="btn-cert" onclick="generateCertificate('${r.nombres}', '${r.evento_id}', '${r.distancia}', '${r.tiempo_oficial}', ${r.posicion_general})">Descargar Diploma</button></td>
         </tr>
       `).join('');
     }
@@ -1283,44 +1326,25 @@
     function generateCertificate(name, eventName, distance, time, pos) {
       const canvas = document.getElementById('certCanvas');
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#002349';
-      ctx.fillRect(0, 0, 900, 600);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(30, 30, 840, 540);
-      ctx.fillStyle = '#FF5500';
-      ctx.fillRect(30, 30, 840, 14);
-
-      ctx.fillStyle = '#000000';
-      ctx.font = '900 28px Montserrat, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#002349'; ctx.fillRect(0, 0, 900, 600);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(30, 30, 840, 540);
+      ctx.fillStyle = '#FF5500'; ctx.fillRect(30, 30, 840, 14);
+      ctx.fillStyle = '#000000'; ctx.font = '900 28px Montserrat, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('PL SPORTS ECUADOR', 450, 105);
-
-      ctx.fillStyle = '#002349';
-      ctx.font = '700 20px Montserrat, sans-serif';
+      ctx.fillStyle = '#002349'; ctx.font = '700 20px Montserrat, sans-serif';
       ctx.fillText('CERTIFICADO OFICIAL DE FINISHER', 450, 155);
-
-      ctx.fillStyle = '#475569';
-      ctx.font = '16px Inter, sans-serif';
+      ctx.fillStyle = '#475569'; ctx.font = '16px Inter, sans-serif';
       ctx.fillText('Se otorga el presente diploma oficial a:', 450, 210);
-
-      ctx.fillStyle = '#002349';
-      ctx.font = '900 40px Montserrat, sans-serif';
+      ctx.fillStyle = '#002349'; ctx.font = '900 40px Montserrat, sans-serif';
       ctx.fillText(name.toUpperCase(), 450, 270);
-
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillStyle = '#0F172A'; ctx.font = '600 20px Inter, sans-serif';
       ctx.fillText(`Por completar exitosamente la distancia de ${distance} en`, 450, 330);
       ctx.font = '800 24px Montserrat, sans-serif';
       ctx.fillText(eventName.toUpperCase(), 450, 368);
-
-      ctx.fillStyle = '#FF5500';
-      ctx.font = '900 36px Montserrat, sans-serif';
+      ctx.fillStyle = '#FF5500'; ctx.font = '900 36px Montserrat, sans-serif';
       ctx.fillText(`TIEMPO OFICIAL: ${time}  |  POSICIÓN #${pos}`, 450, 445);
-
-      ctx.fillStyle = '#64748B';
-      ctx.font = '14px Inter, sans-serif';
+      ctx.fillStyle = '#64748B'; ctx.font = '14px Inter, sans-serif';
       ctx.fillText('Verificado por Sistema Oficial de Cronometraje PL Sports • Manta, Ecuador', 450, 525);
-
       document.getElementById('certModal').classList.add('open');
     }
 
@@ -1331,87 +1355,7 @@
       link.click();
     }
 
-    // PANEL ORGANIZADOR (AISLADO POR EVENTO)
-    function renderOrganizerDashboard() {
-      const evId = document.getElementById('organizerEventSelect').value;
-      const ev = eventsData.find(e => e.id === evId);
-      const list = registrations.filter(r => r.eventId === evId);
-      document.getElementById('organizerStats').innerHTML = `
-        <div class="stat-box"><div class="num">${list.length}</div><div class="lbl">Inscritos en ${ev.title}</div></div>
-        <div class="stat-box"><div class="num">${ev.feePct}%</div><div class="lbl">Comisión Plataforma Configurada</div></div>
-        <div class="stat-box"><div class="num">${ev.date}</div><div class="lbl">Fecha Oficial</div></div>
-      `;
-      document.getElementById('organizerTableBody').innerHTML = list.map(r => `
-        <tr>
-          <td>${r.id}</td>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.idNumber}</td>
-          <td>${r.distance}</td>
-          <td>${r.shirt}</td>
-          <td><strong>${r.status}</strong></td>
-        </tr>
-      `).join('');
-    }
-
-    // SUPER ADMIN: AGREGAR DISTANCIAS LIBRES Y CREAR EVENTO
-    function addDistRow() {
-      const wrap = document.getElementById('distancesBuilder');
-      const div = document.createElement('div');
-      div.className = 'dist-builder-row';
-      div.innerHTML = `
-        <input type="text" class="dist-name" placeholder="Distancia (ej: 15K, 21K, Sprint)">
-        <input type="number" class="dist-price" placeholder="Precio USD">
-        <button type="button" class="btn-danger" onclick="removeDistRow(this)">X</button>
-      `;
-      wrap.appendChild(div);
-    }
-
-    function removeDistRow(btn) {
-      btn.parentElement.remove();
-    }
-
-    function createNewEvent() {
-      const title = document.getElementById('admTitle').value.trim();
-      if (!title) return alert('Ingresa el nombre del evento.');
-      const distNames = document.querySelectorAll('.dist-name');
-      const distPrices = document.querySelectorAll('.dist-price');
-      const distances = [];
-      distNames.forEach((inp, i) => {
-        if (inp.value.trim()) {
-          distances.push({ name: inp.value.trim(), price: parseFloat(distPrices[i].value) || 0 });
-        }
-      });
-      const newEv = {
-        id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        title,
-        type: document.getElementById('admType').value,
-        date: document.getElementById('admDate').value,
-        location: document.getElementById('admLocation').value || 'Manta, Ecuador',
-        feePct: parseFloat(document.getElementById('admFee').value),
-        image: document.getElementById('admImage').value,
-        desc: document.getElementById('admDesc').value || 'Evento oficial producido por PL Sports.',
-        distances
-      };
-      eventsData.unshift(newEv);
-      renderAllEvents();
-      alert(`¡Evento "${title}" publicado con éxito con comisión de plataforma del ${newEv.feePct}%!`);
-      switchView('public', document.querySelector('.role-btn'));
-    }
-
-    function sendBulkEmailDemo() {
-      const evId = document.getElementById('bulkEventSelect').value;
-      const ev = eventsData.find(e => e.id === evId);
-      const count = registrations.filter(r => r.eventId === evId).length;
-      alert(`Disparando correo masivo vía API (Resend/Brevo) a los ${count} inscritos confirmados de "${ev.title}".`);
-    }
-
-    // INICIALIZAR Y DETECTAR ENLACE COMPARTIBLE (?evento=...)
-    renderAllEvents();
-    renderResults();
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('evento')) {
-      openRegModal(urlParams.get('evento'));
-    }
+    initApp();
   </script>
 </body>
 </html>
